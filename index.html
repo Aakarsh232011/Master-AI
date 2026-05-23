@@ -1,0 +1,135 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Master AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand"><span class="logo">M</span> Master AI</div>
+      <nav>
+        <button class="tab-btn active" data-tab="chat">New Chat</button>
+        <button class="tab-btn" data-tab="history">History</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+      </nav>
+      <div class="sidebar-panel">
+        <div class="panel-title">Conversations <span class="panel-toggle">▾</span></div>
+        <div class="sidebar-list" id="sidebar-conversations">
+          <!-- live conversations appear here -->
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <small>Local demo • Conversations saved in your browser</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+
+      <header class="main-header">
+        <div class="header-left">
+          <h1 id="view-title">Chat</h1>
+          <div class="convo-meta">
+            <div id="current-convo-title" class="convo-title">New Conversation</div>
+            <div id="message-count" class="message-count">0 messages</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <button id="theme-toggle" class="ghost icon-toggle" aria-label="Toggle theme">☀️</button>
+          <button id="regenerate-btn" class="ghost" disabled>Regenerate</button>
+          <button id="save-convo-btn" class="ghost">Save</button>
+          <button id="clear-btn" class="danger">Clear</button>
+        </div>
+      </header>
+
+      <section class="content" id="chat-view">
+        <div class="chat-box" id="chat-box"></div>
+
+        <div class="input-area">
+          <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" />
+          <button id="send-btn">Send</button>
+        </div>
+          <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" />
+          <button id="send-btn">Send</button>
+        </div>
+      </section>
+
+      <section class="content hidden" id="history-view">
+        <div class="history-list" id="history-list">
+          <!-- history items populated here -->
+        </div>
+        <div class="history-actions">
+          <button id="export-btn" class="ghost">Export JSON</button>
+          <button id="clear-history-btn" class="danger">Clear History</button>
+        </div>
+      </section>
+
+      <section class="content hidden" id="settings-view">
+        <div class="settings">
+          <label>API Key (paste for real calls)</label>
+          <input id="api-key-input" type="password" placeholder="Paste OpenRouter API key here" />
+
+          <label>Model</label>
+          <select id="model-select">
+            <option>openai/gpt-4o-mini</option>
+            <option>gpt-3.5</option>
+          </select>
+
+          <label>Assistant Style</label>
+          <select id="personality-select">
+            <option value="friendly">Friendly Helper</option>
+            <option value="creative">Creative Poet</option>
+            <option value="professional">Professional Advisor</option>
+          </select>
+
+          <p class="settings-note">Settings are saved in your browser for the next session.</p>
+        </div>
+        <div class="archived-panel">
+          <h3>Archived Conversations</h3>
+          <div id="archived-list">
+            <!-- archived conversations populated here -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <template id="history-item-template">
+    <div class="history-item">
+      <div class="meta">
+        <div class="title"></div>
+        <div class="time"></div>
+      </div>
+      <div class="actions">
+        <button class="open">Open</button>
+        <button class="delete">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="sidebar-item-template">
+    <div class="sidebar-item">
+      <div class="meta">
+        <div class="title"></div>
+        <div class="preview"></div>
+      </div>
+      <div class="actions">
+        <button class="open">Open</button>
+        <button class="more" aria-label="More">⋯</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Archived list in settings -->
+
+  <script src="script.js"></script>
+</body>
+</html>
